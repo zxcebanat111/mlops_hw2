@@ -25,6 +25,7 @@ logger = logging.getLogger(__name__)
 # Set kafka configuration file
 KAFKA_BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "kafka:9092")
 TRANSACTIONS_TOPIC = os.getenv("KAFKA_TRANSACTIONS_TOPIC", "transactions")
+SCORING_TOPIC = os.getenv("KAFKA_SCORING_TOPIC", "scoring")
 
 
 class ProcessingService:
@@ -69,7 +70,7 @@ class ProcessingService:
 
                 # Отправка результата в топик scoring
                 self.producer.produce(
-                    'scoring',
+                    SCORING_TOPIC,
                     value=submission.to_json(orient='records')
                 )
                 self.producer.flush()
